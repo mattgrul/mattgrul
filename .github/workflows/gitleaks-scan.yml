@@ -19,4 +19,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: mattgrul/.github/gitleaks-scan@412e34e76fa77c7364d436122e8d9c63976f991f # v1.0.1
+      - uses: mattgrul/.github/gitleaks-scan@ea9dcba53d515304d0cc3edc073e95c5131ac5b1 # v1.1.0
