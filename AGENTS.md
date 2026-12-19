@@ -1,4 +1,4 @@
-Agent sessions for this repository start in the owner's home repository. Its AGENTS.md holds the account rules.
+Agent sessions for this repository start in the owner's home repository. Its AGENTS.md holds the account rules. When the session did not start there, read that AGENTS.md first.
 
 This repository holds the profile README of `mattgrul`. GitHub shows
 `README.md` on the profile page, so keep the README to the card alone.
