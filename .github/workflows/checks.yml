@@ -1,5 +1,3 @@
-# The required check "checks": the card generator's tests. They need only
-# the standard library, so the runner's own Python runs them.
 name: checks
 
 on:

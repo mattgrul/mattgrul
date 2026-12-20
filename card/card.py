@@ -1,13 +1,3 @@
-"""Draw the profile card as two animated SVGs, one per theme.
-
-    python3 card/card.py PORTRAIT CALENDAR OUT_DIR
-
-PORTRAIT is the JSON that portrait.py writes. CALENDAR is the
-contribution calendar as a JSON list of {"date", "contributionCount"},
-oldest first, one entry per day. The script writes card-dark.svg and
-card-light.svg into OUT_DIR. It needs only the standard library, so the
-nightly run installs nothing.
-"""
 import json
 import random
 import sys
@@ -23,7 +13,6 @@ THEMES = {
                   head="#9854f1", ok="#587539", page="#ffffff"),
 }
 FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-# portrait.py sizes the portrait for cells this wide and this high.
 CELL_W, LINE_H = 4.2, 8.0
 RAMP = ".,:;-=+*#%&@"
 WIDTH = 74
@@ -70,7 +59,6 @@ def stats(days):
     for n in counts:
         run = run + 1 if n else 0
         longest = max(longest, run)
-    # Today is still running, so a quiet today does not break the streak yet.
     counted = counts[:-1] if counts and not counts[-1] else counts
     current = 0
     for n in reversed(counted):
@@ -130,14 +118,12 @@ def info(days, today):
 
 
 def tint(rgb, theme):
-    """Lift colours on the dark card and sink them on the light one, so each reads."""
     peak = max(rgb) or 1
     target = max(peak, 200) if theme == "dark" else min(peak, 140)
     return "#%02x%02x%02x" % tuple(min(255, int(c * target / peak)) // 8 * 8 for c in rgb)
 
 
 def glyph(tone, theme):
-    """Draw light tones dense on the dark card, and dark tones dense on the light one."""
     if theme == "light":
         tone = 255 - tone
     return RAMP[tone * len(RAMP) // 256]
@@ -153,7 +139,6 @@ def portrait_row(row, theme):
 
 
 def shut_eyes(cells, eyes, y):
-    """Return row y with the eyes drawn as closed lids: skin from the cheek, and a darker lash line at the bottom."""
     row = list(cells[y])
     cheek = cells[eyes["rows"][-1] + 3]
     for start, stop in eyes["cols"]:
@@ -165,7 +150,6 @@ def shut_eyes(cells, eyes, y):
 
 
 def heatmap(days, c, x0, y0, start):
-    """Draw the contribution calendar as a grid of cells, one column per week, swept in left to right."""
     first = date.fromisoformat(days[0]["date"])
     first_sunday = first.toordinal() - (first.weekday() + 1) % 7
     peak = max(d["contributionCount"] for d in days) or 1
@@ -174,7 +158,6 @@ def heatmap(days, c, x0, y0, start):
         when = date.fromisoformat(day["date"])
         col, row = (when.toordinal() - first_sunday) // 7, (when.weekday() + 1) % 7
         n = day["contributionCount"]
-        # A square root scale, so one huge day does not wash out the rest of the year.
         level = 0 if n == 0 else 1 + min(3, int((n / peak) ** 0.5 * 4))
         fill, alpha = (c["frame"], 1) if level == 0 else (c["ok"], (0.3, 0.5, 0.75, 1)[level - 1])
         cells.append(f'<rect class="a" style="animation-delay:{start + col * 0.02:.2f}s" x="{x0 + col * 11:.0f}" '
@@ -183,7 +166,6 @@ def heatmap(days, c, x0, y0, start):
 
 
 def scramble(parts, rng):
-    """Swap each value character for a random symbol; keys and dot leaders stay."""
     return [(k, "".join(ch if ch == " " or k != "fg" else rng.choice(SCRAMBLE) for ch in v)) for k, v in parts]
 
 
@@ -195,8 +177,6 @@ def svg(theme, picture, days, today):
     c = THEMES[theme]
     cells, eyes = picture["cells"], picture["eyes"]
     rng = random.Random(7)
-    # No window frame or background: the card sits straight inside the
-    # README box that GitHub draws, on GitHub's own page colour.
     px, py = 8, 50
     ix, ilh = 428, 18.6
     lines = info(days, today)
@@ -206,7 +186,6 @@ def svg(theme, picture, days, today):
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {height}" width="{w}" height="{height}" font-family="{FONT}">',
         f"<style>{STYLE}</style>",
-        # The scan band is GitHub's page colour, so it reads as a shadow passing over the portrait.
         f'<defs><linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["page"]}" stop-opacity="0"/>'
         f'<stop offset=".5" stop-color="{c["page"]}" stop-opacity=".75"/><stop offset="1" stop-color="{c["page"]}" stop-opacity="0"/></linearGradient></defs>',
     ]
@@ -218,7 +197,6 @@ def svg(theme, picture, days, today):
         at = f'x="{px}" y="{py + y * LINE_H:.1f}" font-size="7" xml:space="preserve"'
         drawn = f'<text class="a" style="animation-delay:{t0 + y * 0.025:.3f}s" {at}>{portrait_row(row, theme)}</text>'
         if y in eyes["rows"]:
-            # Whole rows swap, not single cells, so the lids line up in any monospace font.
             drawn = (f'<g class="open">{drawn}</g>'
                      f'<text class="shut" {at}>{portrait_row(shut_eyes(cells, eyes, y), theme)}</text>')
         out.append(drawn)
@@ -239,7 +217,6 @@ def svg(theme, picture, days, today):
         if not any(k == "fg" for k, _ in parts):
             out.append(f'<text class="a" style="animation-delay:{t:.2f}s" {at}>{text_row(parts, c)}</text>')
             continue
-        # Decode: frames of random symbols hold the line for a moment, then the real line shows.
         for f in range(DECODE_FRAMES):
             out.append(f'<text class="f" style="animation-delay:{t + f * DECODE_STEP:.2f}s" {at}>{text_row(scramble(parts, rng), c)}</text>')
         out.append(f'<text class="d" style="animation-delay:{t + DECODE_FRAMES * DECODE_STEP:.2f}s" {at}>{text_row(parts, c)}</text>')
