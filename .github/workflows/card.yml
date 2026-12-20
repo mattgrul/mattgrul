@@ -1,10 +1,3 @@
-# Draw the profile card each night, and on each merge to main, so the
-# uptime and the contribution stats stay current. The portrait does not
-# change here: it comes from card/portrait.json.
-#
-# The ruleset refuses a push to main, so the card goes to the branch
-# "output" instead. The ruleset does not cover it. Each run replaces the
-# branch with one commit, so its history does not grow.
 name: card
 
 on:
@@ -24,15 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # push the output branch
-      actions: write # enable this workflow again
+      contents: write
+      actions: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The profile counts private contributions, so the public calendar
-      # holds them as plain numbers, with no repository named.
       - name: Read the contribution calendar
         run: |
           # shellcheck disable=SC2016 # $login is a GraphQL variable, not a shell one
@@ -63,8 +54,7 @@ jobs:
           git push -qf origin output
 
       # GitHub turns off a schedule after 60 days without activity in a
-      # public repository. It does not say whether the push above counts,
-      # so enable the workflow again, which keep-alive tools use to reset
-      # that count. The docs do not promise that it does.
+      # public repository, and does not say whether the push above counts:
+      # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
       - name: Keep the schedule on
         run: gh workflow enable card.yml --repo "$GITHUB_REPOSITORY"

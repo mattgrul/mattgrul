@@ -1,11 +1,3 @@
-# Draft a release through the shared workflow. Run it from the Actions
-# tab and choose the part of the version to raise. Publish the draft to
-# create the tag.
-#
-# The release steps live in mattgrul/.github. This file only calls them,
-# by path and commit SHA, and GitHub reads them from there on each run.
-# A change there reaches every repository through a Dependabot pull
-# request that moves the SHA.
 name: Release
 
 on:
@@ -19,8 +11,6 @@ on:
 jobs:
   release:
     uses: mattgrul/.github/.github/workflows/release.yml@ea9dcba53d515304d0cc3edc073e95c5131ac5b1 # v1.1.0
-    # The shared workflow gets no more than this job grants, and the
-    # default token is read only.
     permissions:
       contents: write
     with:

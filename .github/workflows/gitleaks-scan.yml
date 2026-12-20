@@ -1,7 +1,3 @@
-# The required check "gitleaks-scan": no secret and no personal data in
-# the files or the new commits. The scan and its rules live in
-# mattgrul/.github, so a change there reaches every repository through a
-# Dependabot pull request.
 name: gitleaks-scan
 
 on:
@@ -14,8 +10,6 @@ permissions:
 
 jobs:
   gitleaks-scan:
-    # The scan runs in its own Docker image, so the Ubuntu version of
-    # the runner does not change the result.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

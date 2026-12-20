@@ -9,14 +9,26 @@ The README shows `card-dark.svg` or `card-light.svg` from the branch
 
 - `card/card.py` draws both cards. It needs only the standard library.
 - `card/portrait.json` holds the ASCII portrait. `card/portrait.py`
-  makes it from the profile picture. Its header says how to run it.
+  makes it from the profile picture, at 460 x 460 pixels.
 - `.github/workflows/card.yml` draws the cards each night and on each
-  merge to `main`, and pushes them to `output`. Its header says why.
+  merge to `main`, so the uptime and the stats stay current. It pushes
+  them to `output`, because the ruleset refuses a push to `main` and
+  does not cover `output`. Each run replaces `output` with one commit,
+  so its history does not grow.
+
+The contribution calendar includes private contributions. The card
+shows them as counts only. Never add a repository name to it: the card
+is public.
 
 To change the text on the card, edit `info()` in `card/card.py` and
 open a pull request. The merge draws the card again.
 
-To change the portrait, run `card/portrait.py` on the new picture.
+To change the portrait, run `card/portrait.py` on the new picture:
+
+```bash
+uv run --with pillow card/portrait.py AVATAR card/portrait.json
+```
+
 Render the card and check the hair and the blink before you open the
 pull request, because the crop, the masks and the eye cells are tuned
 to the current photo.
