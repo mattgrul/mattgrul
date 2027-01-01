@@ -10,6 +10,9 @@ updates:
       default-days: 7
       exclude:
         - mattgrul/*
+    ignore:
+      - dependency-name: mattgrul/.github/gitleaks-scan
+      - dependency-name: mattgrul/.github/.github/workflows/release.yml
     groups:
       github-actions:
         patterns:
