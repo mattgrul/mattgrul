@@ -35,6 +35,8 @@ A sync replaces each of these files whole, so change them in the template reposi
 - `.github/workflows/gitleaks-scan.yml` and `.github/workflows/release.yml`, except in `mattgrul/.github`, which keeps its own two.
 - `docs/agents/domain.md`, `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
 
+If you do not know where the template repository is, ask the user.
+
 ## Agent skills
 
 ### Issue tracker
