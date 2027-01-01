@@ -28,6 +28,13 @@ python3 -m unittest -v
 
 <!-- BEGIN shared text. Change it in the template repository. Write this repository's own text outside these lines. -->
 
+## Synced files
+
+A sync replaces each of these files whole, so change them in the template repository only:
+
+- `.github/workflows/gitleaks-scan.yml` and `.github/workflows/release.yml`, except in `mattgrul/.github`, which keeps its own two.
+- `docs/agents/domain.md`, `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
+
 ## Agent skills
 
 ### Issue tracker
