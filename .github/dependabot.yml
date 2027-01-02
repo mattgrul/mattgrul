@@ -1,4 +1,4 @@
-# BEGIN shared text. Change it in the template repository. Write this repository's own text outside these lines.
+# BEGIN shared text. Change it in mattgrul/repo-template. Write this repository's own text outside these lines.
 version: 2
 updates:
   - package-ecosystem: github-actions
