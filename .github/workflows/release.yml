@@ -10,7 +10,7 @@ on:
 
 jobs:
   release:
-    uses: mattgrul/.github/.github/workflows/release.yml@ea9dcba53d515304d0cc3edc073e95c5131ac5b1 # v1.1.0
+    uses: mattgrul/.github/.github/workflows/release.yml@8399d6b0ab76b378647472e60b376d18b239ef11 # v1.2.0
     permissions:
       contents: write
     with:
