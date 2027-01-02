@@ -4,12 +4,9 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: cron
-      cronjob: "0 6 * * *"
+      interval: weekly
     cooldown:
       default-days: 7
-      exclude:
-        - mattgrul/*
     ignore:
       - dependency-name: mattgrul/.github/gitleaks-scan
       - dependency-name: mattgrul/.github/.github/workflows/release.yml
