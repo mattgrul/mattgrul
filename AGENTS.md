@@ -30,10 +30,21 @@ python3 -m unittest -v
 
 ## Synced files
 
-A sync replaces each of these files whole, so change them in `mattgrul/repo-template` only:
+A sync copies these files from `mattgrul/repo-template` into every other repository.
+
+### Whole files
+
+The sync replaces the whole file. Change it in `mattgrul/repo-template` only:
 
 - `.github/workflows/gitleaks-scan.yml` and `.github/workflows/release.yml`, except in `mattgrul/.github`, which keeps its own two.
 - `docs/agents/domain.md`, `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
+
+### Shared text only
+
+The sync replaces only the text from the `BEGIN shared text` line to the `END shared text` line. Change that text in `mattgrul/repo-template` only, and write the repository's own text outside those lines:
+
+- `.github/dependabot.yml`
+- `AGENTS.md`
 
 ## Agent skills
 
